@@ -1,12 +1,11 @@
 import {
-  projects,
   addProject,
-  addTodoToProject,
-  deleteTodo,
-  toggleTodoComplete
-} from "./projectManager";
+  addTodoToProject
+} from "./projectManager.js";
 
-// setup
+import { renderProjects, renderTodos } from "./dom.js";
+
+// setup test data
 addProject("Work");
 
 addTodoToProject("Default", {
@@ -16,13 +15,35 @@ addTodoToProject("Default", {
   priority: "high"
 });
 
-// get the id of first todo
-const todoId = projects[0].todos[0].id;
+addTodoToProject("Work", {
+  title: "Meeting",
+  description: "Team sync",
+  dueDate: "2026-03-25",
+  priority: "medium"
+});
 
-// toggle complete
-toggleTodoComplete("Default", todoId);
+const form = document.getElementById("todo-form");
 
-// delete it
-deleteTodo("Default", todoId);
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // stop page reload
 
-console.log(projects);
+  const title = document.getElementById("title").value;
+  const description = document.getElementById("description").value;
+  const dueDate = document.getElementById("dueDate").value;
+  const priority = document.getElementById("priority").value;
+
+  addTodoToProject("Default", {
+    title,
+    description,
+    dueDate,
+    priority
+  });
+
+  renderTodos("Default");
+
+  form.reset(); // clear inputs
+});
+
+// render UI
+renderProjects();
+renderTodos("Default");
