@@ -1,0 +1,90 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background: #f7f8fc;
+}
+
+/* Layout */
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+#sidebar {
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid #e0e0e0;
+}
+
+#sidebar h2 {
+    margin-top: 0;
+}
+
+/* Main */
+#main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Project items */
+#project-list div {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+}
+
+#project-list div:hover {
+    background: #f0f2f7;
+}
+
+/* Selected project */
+#project-list div[style*="bold"] {
+    background: #e6ecff;
+}
+
+/* Todo cards */
+#todo-list div {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+#todo-list div:hover {
+    transform: translateY(-2px);
+}
+
+/* Buttons */
+button {
+    margin-left: 8px;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #e0e0e0;
+}
+
+button:hover {
+    background: #d0d0d0;
+}
+
+/* Forms */
+form {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+input, select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* Priority colors (left border already used) */

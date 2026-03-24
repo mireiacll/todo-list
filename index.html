@@ -4,26 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TODO</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Todo App</h1>
-    <h2>Add Todo</h2>
 
-    <form id="todo-form">
-    <input type="text" id="title" placeholder="Title" required>
-    <input type="text" id="description" placeholder="Description">
-    <input type="date" id="dueDate">
-    
-    <select id="priority">
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-    </select>
+    <div id="app">
+        <div id="sidebar">
+            <h2>Projects</h2>
+            <div id="project-list"></div>
 
-    <button type="submit">Add Todo</button>
-    </form>
-    <div id="project-list"></div>
-    <div id="todo-list"></div>
+            <form id="project-form">
+                <input id="project-name" placeholder="New project" required />
+                <button>Add</button>
+            </form>
+        </div>
+
+        <div id="main">
+            <h2>Todos</h2>
+            <div id="todo-list"></div>
+
+            <form id="todo-form">
+                <input id="title" placeholder="Title" required />
+                <input id="description" placeholder="Description" />
+                <input id="dueDate" type="date" />
+                <select id="priority">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+                <button>Add Todo</button>
+            </form>
+        </div>
+    </div>
+
     <script type="module" src="./src/index.js"></script>
 </body>
 </html>
